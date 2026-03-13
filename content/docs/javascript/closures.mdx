@@ -1,0 +1,56 @@
+---
+title: Closures and state machines
+description: A reference entry that mixes prose, diagrams, and syntax-highlighted blocks for JavaScript concepts.
+summary: See how rich diagrams and highlighted code blocks render inside the documentation shell.
+order: 2
+hero: true
+tags:
+  - Closures
+  - Patterns
+updated: 2026-03-13
+---
+
+## Why closures stay useful
+
+Closures let you retain private state without exposing mutable implementation
+details. They are a natural fit when a doc page needs a small example with a
+clear lifecycle.
+
+```ts
+export function createCounter(initialValue = 0) {
+  let count = initialValue;
+
+  return {
+    current() {
+      return count;
+    },
+    increment(step = 1) {
+      count += step;
+      return count;
+    },
+    reset(nextValue = initialValue) {
+      count = nextValue;
+      return count;
+    },
+  };
+}
+```
+
+## State flow
+
+```mermaid
+flowchart LR
+  A[Create counter] --> B[Read current]
+  B --> C[Increment]
+  C --> D[Reset]
+  D --> B
+```
+
+## Practical guidance
+
+1. Keep the surface area small and predictable.
+2. Return verbs that make the state transitions obvious.
+3. Use objects for composability and testing ergonomics.
+
+The [authoring guide](/docs/reference/authoring-guide) shows how to structure
+new concept pages the same way.

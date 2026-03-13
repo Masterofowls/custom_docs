@@ -16,6 +16,7 @@
 # next.js
 /.next/
 /out/
+/public/generated-doc-assets/
 
 # production
 /build
@@ -35,6 +36,10 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# copilot state
+.copilot/
+memory-bank/
 
 # typescript
 *.tsbuildinfo

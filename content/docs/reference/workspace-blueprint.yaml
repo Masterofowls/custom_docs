@@ -1,0 +1,17 @@
+project:
+  name: atlas-docs
+  hosting: github-pages
+  exportMode: static
+  sections:
+    - javascript
+    - python
+    - reference
+  renderers:
+    markdown: next-mdx-remote
+    math: katex
+    diagrams: mermaid
+    assets: monaco
+quality:
+  mobileFirst: true
+  search: local-fuse
+  formatting: prettier

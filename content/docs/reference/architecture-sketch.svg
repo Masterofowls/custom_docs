@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Atlas Docs architecture sketch</title>
+  <desc id="desc">A simple diagram showing content, rendering, and deployment layers.</desc>
+  <rect width="640" height="360" rx="32" fill="#F6F2E9" />
+  <rect x="40" y="72" width="160" height="88" rx="24" fill="#D6EEE9" stroke="#17586B" stroke-width="3" />
+  <rect x="240" y="72" width="160" height="88" rx="24" fill="#E8E1CF" stroke="#17586B" stroke-width="3" />
+  <rect x="440" y="72" width="160" height="88" rx="24" fill="#D6EEE9" stroke="#17586B" stroke-width="3" />
+  <rect x="140" y="220" width="160" height="88" rx="24" fill="#FFF8ED" stroke="#17586B" stroke-width="3" />
+  <rect x="340" y="220" width="160" height="88" rx="24" fill="#FFF8ED" stroke="#17586B" stroke-width="3" />
+  <g fill="#1C2D3C" font-family="system-ui, sans-serif" font-size="20" font-weight="700">
+    <text x="76" y="122">Content files</text>
+    <text x="286" y="122">Renderers</text>
+    <text x="472" y="122">Static export</text>
+    <text x="192" y="270">Monaco</text>
+    <text x="390" y="270">GitHub Pages</text>
+  </g>
+  <g stroke="#17586B" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M200 116H240" />
+    <path d="M400 116H440" />
+    <path d="M320 160V212" />
+    <path d="M320 212H300" />
+    <path d="M320 212H340" />
+  </g>
+</svg>

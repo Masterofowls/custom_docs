@@ -1,0 +1,22 @@
+{
+  "ok": {
+    "code": 200,
+    "tone": "success",
+    "description": "Request completed and the response body contains the expected payload."
+  },
+  "accepted": {
+    "code": 202,
+    "tone": "async",
+    "description": "Work has been queued and completion will happen later."
+  },
+  "badRequest": {
+    "code": 400,
+    "tone": "client-error",
+    "description": "Input validation failed before any domain logic ran."
+  },
+  "conflict": {
+    "code": 409,
+    "tone": "state-conflict",
+    "description": "The current resource state prevents the requested mutation."
+  }
+}

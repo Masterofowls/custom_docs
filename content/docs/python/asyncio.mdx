@@ -1,0 +1,43 @@
+---
+title: Asyncio orchestration
+description: Demonstrates Python-specific formatting, math support, and explanatory prose in the same article.
+summary: Use this page as a pattern for Python runtime docs and async walkthroughs.
+order: 2
+hero: true
+tags:
+  - Asyncio
+  - Concurrency
+updated: 2026-03-13
+---
+
+## Scheduling model
+
+Asyncio works best when each coroutine owns a narrow responsibility and the
+event loop can interleave I/O-heavy work naturally.
+
+```py
+import asyncio
+
+async def fetch(name: str, delay: float) -> str:
+    await asyncio.sleep(delay)
+    return f"{name} finished after {delay:.1f}s"
+
+async def main() -> None:
+    tasks = [fetch('alpha', 0.4), fetch('beta', 0.2), fetch('gamma', 0.6)]
+    for result in await asyncio.gather(*tasks):
+        print(result)
+
+asyncio.run(main())
+```
+
+## Throughput intuition
+
+If $n$ tasks spend most of their time waiting on external work, total elapsed
+time trends closer to the longest wait rather than the sum of all waits:
+
+$$
+T_{async} \approx \max(t_1, t_2, \ldots, t_n)
+$$
+
+That trade-off is why concise mathematical notes and prose often belong in the
+same technical document.

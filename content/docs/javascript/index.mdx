@@ -1,0 +1,48 @@
+---
+title: JavaScript Atlas
+description: Core JavaScript guidance focused on patterns, runtime behavior, and authoring conventions for the library.
+summary: Learn how the JavaScript section is organized and how interactive examples fit into the docs shell.
+order: 1
+hero: true
+tags:
+  - JavaScript
+  - Language Guide
+updated: 2026-03-13
+---
+
+## What lives here
+
+This section is where language guides, API explainers, cookbook entries, and
+runtime notes live. Each entry is just a file in the content tree, so adding a
+new JavaScript reference is as simple as dropping in a new `.mdx` or `.md`
+file with frontmatter.
+
+## Interactive examples
+
+The docs shell includes Monaco plus Prettier, so runnable examples can act like
+small sandboxes instead of static screenshots.
+
+<CodePlayground
+  code={`const people = ['Ada', 'Grace', 'Linus'];
+
+function summarize(names) {
+return names.map((name, index) => ({
+id: index + 1,
+slug: name.toLowerCase(),
+label: name,
+}));
+}
+
+console.log(summarize(people));`}
+language="javascript"
+title="JavaScript live playground"
+/>
+
+## Navigation model
+
+- Every documentation file becomes a route under `/docs/...`.
+- The first folder segment becomes a top-level sidebar section.
+- Frontmatter controls title, order, summary, and feature placement.
+
+Continue with [Closures and state machines](/docs/javascript/closures) for a
+more detailed entry.

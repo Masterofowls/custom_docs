@@ -1,0 +1,38 @@
+---
+title: Authoring guide
+description: A practical guide for adding new content blocks, asset-based docs, and structured navigation entries.
+summary: Learn how to extend the documentation website without changing the application code.
+order: 2
+hero: true
+tags:
+  - Authoring
+  - Workflow
+updated: 2026-03-13
+---
+
+## Adding markdown or MDX
+
+1. Create a file under `content/docs/<section>/<slug>.mdx`.
+2. Add frontmatter for `title`, `description`, `order`, and optional `tags`.
+3. Run `npm run dev` or `npm run build` and the page is indexed automatically.
+
+## Adding PDFs or structured data files
+
+1. Drop `.pdf`, `.json`, `.yaml`, `.yml`, `.csv`, `.svg`, `.toml`, or `.xml`
+   files into the same `content/docs/...` tree.
+2. The `docs:prepare` script copies non-markdown assets into `public/generated-doc-assets`.
+3. Each file becomes a route under `/docs/...` with Monaco or embedded preview rendering.
+
+## Recommended content model
+
+- Use folders for product areas or languages.
+- Use `index.mdx` inside a section when you want a landing page for that section.
+- Keep long printable materials as PDFs and short references as Markdown or MDX.
+- Prefer inline diagrams and live examples when explaining behavior or flow.
+
+## Deployment model
+
+The project is configured for static export and GitHub Pages deployment. The
+workflow sets `NEXT_PUBLIC_BASE_PATH` from the repository name, so local
+development uses root-relative URLs while production builds publish under the
+repository subpath automatically.

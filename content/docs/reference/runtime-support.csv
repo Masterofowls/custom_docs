@@ -1,0 +1,6 @@
+runtime,language,support_level,notes
+node,JavaScript,full,Static pages and client features are supported.
+browser,Markdown,full,Rendered as HTML with rich component overrides.
+browser,PDF,embedded,Shown inline through the docs shell.
+browser,Mermaid,full,Client-side render with Mermaid runtime.
+browser,JSON,full,Displayed in Monaco with formatting controls.

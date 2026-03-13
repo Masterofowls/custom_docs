@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atlas Docs
 
-## Getting Started
+Atlas Docs is a static-first documentation platform built with Next.js 16,
+React 19, TypeScript, Monaco Editor, Prettier, and shadcn/ui. It is designed to
+host multiple programming references with a structured information architecture
+similar to MDN.
 
-First, run the development server:
+## Capabilities
 
-```bash
+- MDN-style docs shell with section navigation, search, table of contents, and
+	previous/next navigation.
+- Native rendering for Markdown, MDX, LaTeX via KaTeX, Mermaid diagrams, PDF,
+	JSON, YAML, CSV, and SVG assets.
+- Monaco-based viewers and live playgrounds with Prettier formatting for
+	supported languages.
+- Static export configured for GitHub Pages.
+- Mobile-first layout with responsive sidebar and search drawer.
+
+## Stack
+
+- Next.js 16 App Router with static export
+- React 19 and TypeScript
+- shadcn/ui with base-nova primitives
+- next-mdx-remote for content rendering
+- KaTeX and Mermaid for rich technical content
+- Monaco Editor and Prettier for code editing and formatting
+
+## Local development
+
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The development command runs the asset preparation step first, then starts the
+Next.js dev server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content model
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All documentation content lives under `content/docs`.
 
-## Learn More
+- Markdown and MDX files become full article pages.
+- `index.mdx` can be used as a landing page for a section.
+- Non-markdown assets such as `.pdf`, `.json`, `.yaml`, `.csv`, `.svg`,
+	`.toml`, and `.xml` are copied into `public/generated-doc-assets` during the
+	build and rendered as docs routes.
 
-To learn more about Next.js, take a look at the following resources:
+Example structure:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+content/docs/
+	javascript/
+		index.mdx
+		closures.mdx
+	python/
+		index.mdx
+		asyncio.mdx
+	reference/
+		authoring-guide.mdx
+		rendering-capabilities.mdx
+		http-status-palette.json
+		workspace-blueprint.yaml
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Frontmatter
 
-## Deploy on Vercel
+Markdown and MDX pages support the following frontmatter keys:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `title`
+- `description`
+- `summary`
+- `order`
+- `tags`
+- `hero`
+- `published`
+- `updated`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Useful scripts
+
+```powershell
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+npm run format
+```
+
+## GitHub Pages deployment
+
+The project includes a GitHub Actions workflow at `.github/workflows/deploy.yml`.
+
+Deployment behavior:
+
+- Builds the app with `output: 'export'`
+- Sets `NEXT_PUBLIC_BASE_PATH` to the repository name
+- Uploads the generated `out` directory to GitHub Pages
+
+To enable deployment:
+
+1. Push the repository to GitHub.
+2. In the repository settings, enable GitHub Pages with GitHub Actions as the
+	 source.
+3. Push to `master` or run the workflow manually.
+
+## Verification
+
+The current scaffold has been validated with:
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+```
